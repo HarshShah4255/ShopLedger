@@ -16,6 +16,10 @@
 
 Match the surrounding JavaScript. Use two-space indentation, single quotes, semicolons, and `camelCase` names such as `computeTotals`. Follow the existing CommonJS `require` and `exports` patterns. Keep HTTP handling in `routes/` and reusable business rules in `lib/`. The repository has no configured linter or formatter.
 
+## Line Endings
+
+AI assistants must save every new or edited text file with LF line endings. The root `.gitattributes` enforces LF on checkout, including on Windows. After edits, run `git ls-files --eol --cached --others --exclude-standard` and check the touched paths. If a text file reports `w/crlf` or `w/mixed`, convert it to LF while preserving its content and encoding, then rerun the check for `w/lf`. Run `git diff --check` before reporting completion. Leave binary files and Git configuration alone.
+
 ## Verifying Changes
 
 Use a disposable copy of `data/db.json` for manual checks because placing orders and recording settlements rewrite the file. For pricing changes, check a cart with multiple GST slabs and a capped percentage coupon. Compare the cart preview, saved order, printable invoice, and GST reconciliation report. For inventory or Khata changes, verify the updated stock and balance after placing and cancelling an order. Keep local transaction data and credentials out of commits.
