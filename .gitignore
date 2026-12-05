@@ -1,4 +1,20 @@
+# Node.js dependencies and diagnostics
 node_modules/
-.DS_Store
+npm-debug.log*
+*.log
+coverage/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Data scratch files and backups
+/data/*.tmp.json
 *.bak
-data/*.tmp.json
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
